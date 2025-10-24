@@ -1,0 +1,92 @@
+{
+  "blueprint": "mcp_tool_specification",
+  "entities": [
+    {
+      "identifier": "GitHub_MCP_Server_list_repositories",
+      "title": "list_repositories",
+      "properties": {
+        "name": "list_repositories",
+        "description": "List repositories for a user or organization.",
+        "parameters": {
+          "owner": "The GitHub username or organization",
+          "visibility": "Filter by visibility: public, private, or all",
+          "per_page": "Number of results per page"
+        },
+        "ai_category": "automation",
+        "risk_classification": "medium",
+        "data_access_level": "read_only",
+        "last_governance_review": "2025-08-13T12:00:00"
+      }
+    },
+    {
+      "identifier": "GitHub_MCP_Server_get_repository",
+      "title": "get_repository",
+      "properties": {
+        "name": "get_repository",
+        "description": "Get metadata for a specific repository.",
+        "parameters": {
+          "owner": "The repository owner",
+          "repo": "The repository name"
+        },
+        "ai_category": "automation",
+        "risk_classification": "medium",
+        "data_access_level": "read_only",
+        "last_governance_review": "2025-08-13T12:00:00"
+      }
+    },
+    {
+      "identifier": "GitHub_MCP_Server_create_issue",
+      "title": "create_issue",
+      "properties": {
+        "name": "create_issue",
+        "description": "Create a new issue in a repository.",
+        "parameters": {
+          "owner": "The repository owner",
+          "repo": "The repository name",
+          "title": "Issue title",
+          "body": "Issue description body",
+          "labels": "Comma-separated labels to add"
+        },
+        "ai_category": "automation",
+        "risk_classification": "high",
+        "data_access_level": "read_write",
+        "last_governance_review": "2025-08-13T12:00:00"
+      }
+    },
+    {
+      "identifier": "GitHub_MCP_Server_search_issues",
+      "title": "search_issues",
+      "properties": {
+        "name": "search_issues",
+        "description": "Search issues and pull requests using a query.",
+        "parameters": {
+          "query": "GitHub search query string",
+          "sort": "Sort field: comments, created, updated",
+          "order": "asc or desc"
+        },
+        "ai_category": "automation",
+        "risk_classification": "medium",
+        "data_access_level": "read_only",
+        "last_governance_review": "2025-08-13T12:00:00"
+      }
+    },
+    {
+      "identifier": "GitHub_MCP_Server_add_label",
+      "title": "add_label",
+      "properties": {
+        "name": "add_label",
+        "description": "Add a label to an issue.",
+        "parameters": {
+          "owner": "The repository owner",
+          "repo": "The repository name",
+          "issue_number": "The issue number",
+          "label": "The label name to add"
+        },
+        "ai_category": "automation",
+        "risk_classification": "high",
+        "data_access_level": "read_write",
+        "last_governance_review": "2025-08-13T12:00:00"
+      }
+    }
+  ]
+} 

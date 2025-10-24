@@ -1,0 +1,45 @@
+{
+    "identifier": "mcp_server",
+    "description": "Details of an MCP Server",
+    "title": "MCP Server",
+    "icon": "Microservice",
+    "schema": {
+      "properties": {
+        "endpoint": {
+        "icon": "Url",
+        "type": "string",
+        "title": "Endpoint"
+        },
+        "status": {
+          "type": "string",
+          "title": "status",
+          "enum": [
+            "stable",
+            "experimental",
+            "deprecated"
+          ],
+          "enumColors": {
+            "stable": "green",
+            "experimental": "purple",
+            "deprecated": "red"
+          }
+        },
+        "command": {
+          "type": "string",
+          "title": "command",
+          "icon": "Actions"
+        }
+      },
+      "required": []
+    },
+    "mirrorProperties": {},
+    "calculationProperties": {},
+    "relations": {
+      "tools": {
+        "title": "tools",
+        "target": "mcp_tool_specification",
+        "required": false,
+        "many": true
+      }
+    }
+  }

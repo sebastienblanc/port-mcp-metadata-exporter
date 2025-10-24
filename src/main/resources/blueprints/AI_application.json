@@ -1,0 +1,157 @@
+{
+  "identifier": "ai_application",
+  "description": "AI-powered applications and services in your organization",
+  "title": "AI Application",
+  "icon": "AI",
+  "schema": {
+    "properties": {
+      "description": {
+        "type": "string",
+        "title": "Description",
+        "description": "Description of the AI application's purpose and functionality"
+      },
+      "ai_category": {
+        "type": "string",
+        "title": "AI Category",
+        "icon": "Template",
+        "description": "The category of AI functionality",
+        "enum": [
+          "generative_ai",
+          "ml_prediction",
+          "nlp",
+          "computer_vision",
+          "recommendation",
+          "anomaly_detection",
+          "other"
+        ],
+        "enumColors": {
+          "generative_ai": "purple",
+          "ml_prediction": "blue",
+          "nlp": "green",
+          "computer_vision": "orange",
+          "recommendation": "pink",
+          "anomaly_detection": "red",
+          "other": "lightGray"
+        }
+      },
+      "risk_level": {
+        "type": "string",
+        "title": "Risk Level",
+        "icon": "Alert",
+        "description": "Overall risk level of the AI application",
+        "enum": ["low", "medium", "high", "critical"],
+        "enumColors": {
+          "low": "green",
+          "medium": "yellow",
+          "high": "orange",
+          "critical": "red"
+        }
+      },
+      "data_sensitivity": {
+        "type": "string",
+        "title": "Data Sensitivity",
+        "icon": "Shield",
+        "description": "Sensitivity level of data processed",
+        "enum": ["public", "internal", "confidential", "restricted"],
+        "enumColors": {
+          "public": "green",
+          "internal": "yellow",
+          "confidential": "orange",
+          "restricted": "red"
+        }
+      },
+      "compliance_status": {
+        "type": "string",
+        "title": "Compliance Status",
+        "icon": "Checklist",
+        "description": "Current compliance status",
+        "enum": ["compliant", "pending_review", "non_compliant", "exempt"],
+        "enumColors": {
+          "compliant": "green",
+          "pending_review": "yellow",
+          "non_compliant": "red",
+          "exempt": "lightGray"
+        }
+      },
+      "deployment_environment": {
+        "type": "string",
+        "title": "Deployment Environment",
+        "icon": "Environment",
+        "description": "Environment where the application is deployed",
+        "enum": ["development", "staging", "production"],
+        "enumColors": {
+          "development": "blue",
+          "staging": "yellow",
+          "production": "green"
+        }
+      },
+      "created_date": {
+        "type": "string",
+        "title": "Created Date",
+        "format": "date-time",
+        "icon": "Calendar",
+        "description": "When the AI application was created"
+      },
+      "last_audit_date": {
+        "type": "string",
+        "title": "Last Audit Date",
+        "format": "date-time",
+        "icon": "AuditLog",
+        "description": "Date of the last governance audit"
+      },
+      "monthly_cost": {
+        "type": "number",
+        "title": "Monthly Cost (USD)",
+        "icon": "Cost",
+        "description": "Estimated monthly cost in USD"
+      },
+      "api_endpoint": {
+        "type": "string",
+        "title": "API Endpoint",
+        "format": "url",
+        "icon": "Url",
+        "description": "API endpoint for the application"
+      }
+    },
+    "required": ["ai_category", "risk_level", "data_sensitivity", "compliance_status"]
+  },
+  "mirrorProperties": {},
+  "calculationProperties": {},
+  "relations": {
+    "llm_models": {
+      "title": "LLM Models",
+      "description": "Large Language Models used by this application",
+      "target": "llm",
+      "required": false,
+      "many": true
+    },
+    "service": {
+      "title": "Service",
+      "description": "The underlying service or microservice",
+      "target": "service",
+      "required": false,
+      "many": false
+    },
+    "mcp_tools": {
+      "title": "MCP Tools",
+      "description": "MCP tools used by this AI application",
+      "target": "mcp_tool_specification",
+      "required": false,
+      "many": true
+    },
+    "assigned_team": {
+      "title": "Assigned Team",
+      "description": "Team responsible for this AI application",
+      "target": "_team",
+      "required": false,
+      "many": false
+    },
+    "ai_policies": {
+      "title": "AI Policies",
+      "description": "Governance policies applied to this application",
+      "target": "ai_policy",
+      "required": false,
+      "many": true
+    }
+  }
+} 

@@ -1,0 +1,150 @@
+{
+  "identifier": "mcp_prompt_specification",
+  "description": "Details of an MCP Prompt Specification with AI Governance metadata",
+  "title": "MCP Prompt Specification",
+  "icon": "Microservice",
+  "schema": {
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Name",
+        "description": "The name of the prompt"
+      },
+      "description": {
+        "type": "string",
+        "title": "Description",
+        "description": "Description of what this prompt is for"
+      },
+      "template": {
+        "type": "string",
+        "title": "Template",
+        "description": "The prompt template text"
+      },
+      "variables": {
+        "type": "array",
+        "title": "Variables",
+        "description": "List of variable placeholders used in the template",
+        "items": { "type": "string" }
+      },
+      "model": {
+        "type": "string",
+        "title": "Model",
+        "description": "Primary model this prompt targets"
+      },
+      "version": {
+        "type": "string",
+        "title": "Version",
+        "description": "Version of the prompt"
+      },
+      "use_case": {
+        "type": "string",
+        "title": "Use Case",
+        "description": "Primary use case for this prompt"
+      },
+      "tags": {
+        "type": "array",
+        "title": "Tags",
+        "description": "Classification tags",
+        "items": { "type": "string" }
+      },
+      "evaluation_score": {
+        "type": "number",
+        "title": "Evaluation Score",
+        "icon": "Scorecard",
+        "description": "Quality score from internal evaluation (0-1)"
+      },
+      "ai_category": {
+        "type": "string",
+        "title": "AI Category",
+        "icon": "AI",
+        "description": "The AI category this prompt belongs to",
+        "enum": [
+          "generative_ai",
+          "ml_prediction",
+          "nlp",
+          "computer_vision",
+          "recommendation",
+          "data_processing",
+          "automation",
+          "other"
+        ],
+        "enumColors": {
+          "generative_ai": "purple",
+          "ml_prediction": "blue",
+          "nlp": "green",
+          "computer_vision": "orange",
+          "recommendation": "pink",
+          "data_processing": "turquoise",
+          "automation": "yellow",
+          "other": "lightGray"
+        }
+      },
+      "risk_classification": {
+        "type": "string",
+        "title": "Risk Classification",
+        "icon": "Alert",
+        "description": "Risk level associated with this prompt",
+        "enum": ["low", "medium", "high", "critical"],
+        "enumColors": {
+          "low": "green",
+          "medium": "yellow",
+          "high": "orange",
+          "critical": "red"
+        }
+      },
+      "data_access_level": {
+        "type": "string",
+        "title": "Data Access Level",
+        "icon": "Lock",
+        "description": "Level of data access this prompt requires",
+        "enum": ["none", "read_only", "read_write", "admin"],
+        "enumColors": {
+          "none": "green",
+          "read_only": "yellow",
+          "read_write": "orange",
+          "admin": "red"
+        }
+      },
+      "last_governance_review": {
+        "type": "string",
+        "title": "Last Governance Review",
+        "format": "date-time",
+        "icon": "AuditLog",
+        "description": "When this prompt was last reviewed for governance compliance"
+      },
+      "last_updated": {
+        "type": "string",
+        "title": "Last Updated",
+        "format": "date-time",
+        "icon": "Calendar",
+        "description": "When this prompt specification was last updated"
+      }
+    },
+    "required": []
+  },
+  "mirrorProperties": {},
+  "calculationProperties": {},
+  "relations": {
+    "ai_applications": {
+      "title": "AI Applications",
+      "description": "AI applications that use this prompt",
+      "target": "ai_application",
+      "required": false,
+      "many": true
+    },
+    "mcp_tools": {
+      "title": "MCP Tools",
+      "description": "MCP tools used by or alongside this prompt",
+      "target": "mcp_tool_specification",
+      "required": false,
+      "many": true
+    },
+    "mcp_server": {
+      "title": "MCP Server",
+      "description": "The MCP server hosting or serving this prompt",
+      "target": "mcp_server",
+      "required": false,
+      "many": false
+    }
+  }
+} 

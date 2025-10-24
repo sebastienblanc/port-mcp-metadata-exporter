@@ -1,0 +1,96 @@
+{
+  "identifier": "mcp_tool_specification",
+  "description": "Details of an MCP Tool Specification with AI Governance metadata",
+  "title": "MCP Tool Specification",
+  "icon": "Microservice",
+  "schema": {
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Name",
+        "description": "The name of the MCP tool"
+      },
+      "description": {
+        "type": "string",
+        "title": "Description",
+        "description": "Description of what the tool does"
+      },
+      "parameters": {
+        "type": "object",
+        "title": "Parameters",
+        "description": "Tool parameters and their descriptions"
+      },
+      "ai_category": {
+        "type": "string",
+        "title": "AI Category",
+        "icon": "AI",
+        "description": "The AI category this tool belongs to",
+        "enum": [
+          "generative_ai",
+          "ml_prediction",
+          "nlp",
+          "computer_vision",
+          "recommendation",
+          "data_processing",
+          "automation",
+          "other"
+        ],
+        "enumColors": {
+          "generative_ai": "purple",
+          "ml_prediction": "blue",
+          "nlp": "green",
+          "computer_vision": "orange",
+          "recommendation": "pink",
+          "data_processing": "turquoise",
+          "automation": "yellow",
+          "other": "lightGray"
+        }
+      },
+      "risk_classification": {
+        "type": "string",
+        "title": "Risk Classification",
+        "icon": "Alert",
+        "description": "Risk level associated with this tool",
+        "enum": ["low", "medium", "high", "critical"],
+        "enumColors": {
+          "low": "green",
+          "medium": "yellow",
+          "high": "orange",
+          "critical": "red"
+        }
+      },
+      "data_access_level": {
+        "type": "string",
+        "title": "Data Access Level",
+        "icon": "Lock",
+        "description": "Level of data access this tool requires",
+        "enum": ["none", "read_only", "read_write", "admin"],
+        "enumColors": {
+          "none": "green",
+          "read_only": "yellow",
+          "read_write": "orange",
+          "admin": "red"
+        }
+      },
+      "last_governance_review": {
+        "type": "string",
+        "title": "Last Governance Review",
+        "format": "date-time",
+        "icon": "AuditLog",
+        "description": "When this tool was last reviewed for governance compliance"
+      }
+    },
+    "required": []
+  },
+  "mirrorProperties": {},
+  "calculationProperties": {},
+  "relations": {
+    "ai_applications": {
+      "title": "AI Applications",
+      "description": "AI applications that use this MCP tool",
+      "target": "ai_application",
+      "required": false,
+      "many": true
+    }
+  }
+}

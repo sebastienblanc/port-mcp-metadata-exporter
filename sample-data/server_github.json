@@ -1,0 +1,21 @@
+{
+  "blueprint": "mcp_server",
+  "entity": {
+    "identifier": "GitHub_MCP_Server",
+    "title": "GitHub MCP Server",
+    "properties": {
+      "endpoint": "https://mcp.github.example.com/sse",
+      "status": "stable",
+      "command": "gh mcp --json"
+    },
+    "relations": {
+      "tools": [
+        "GitHub_MCP_Server_list_repositories",
+        "GitHub_MCP_Server_get_repository",
+        "GitHub_MCP_Server_create_issue",
+        "GitHub_MCP_Server_search_issues",
+        "GitHub_MCP_Server_add_label"
+      ]
+    }
+  }
+} 

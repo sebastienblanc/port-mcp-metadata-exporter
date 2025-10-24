@@ -1,0 +1,55 @@
+{
+  "blueprint": "mcp_tool_specification",
+  "entities": [
+    {
+      "identifier": "OpenAI_MCP_Server_generate_text",
+      "title": "generate_text",
+      "properties": {
+        "name": "generate_text",
+        "description": "Generate text from a prompt using a large language model.",
+        "parameters": {
+          "prompt": "The input prompt to guide generation",
+          "max_tokens": "Maximum number of tokens to generate",
+          "temperature": "Sampling temperature"
+        },
+        "ai_category": "generative_ai",
+        "risk_classification": "medium",
+        "data_access_level": "none",
+        "last_governance_review": "2025-08-13T12:00:00"
+      }
+    },
+    {
+      "identifier": "OpenAI_MCP_Server_summarize_text",
+      "title": "summarize_text",
+      "properties": {
+        "name": "summarize_text",
+        "description": "Summarize a long text into concise bullet points.",
+        "parameters": {
+          "text": "The input text to summarize",
+          "style": "Summary style: bullets or paragraph",
+          "length": "Approximate length of the summary"
+        },
+        "ai_category": "nlp",
+        "risk_classification": "low",
+        "data_access_level": "read_only",
+        "last_governance_review": "2025-08-13T12:00:00"
+      }
+    },
+    {
+      "identifier": "OpenAI_MCP_Server_moderate_content",
+      "title": "moderate_content",
+      "properties": {
+        "name": "moderate_content",
+        "description": "Classify text for safety policy violations.",
+        "parameters": {
+          "text": "The content to classify",
+          "categories": "Optional list of moderation categories to check"
+        },
+        "ai_category": "ml_prediction",
+        "risk_classification": "medium",
+        "data_access_level": "read_only",
+        "last_governance_review": "2025-08-13T12:00:00"
+      }
+    }
+  ]
+} 

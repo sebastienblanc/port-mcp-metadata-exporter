@@ -1,0 +1,19 @@
+{
+  "blueprint": "mcp_server",
+  "entity": {
+    "identifier": "OpenAI_MCP_Server",
+    "title": "OpenAI MCP Server",
+    "properties": {
+      "endpoint": "https://mcp.openai.example.com/sse",
+      "status": "experimental",
+      "command": "openai mcp serve --sse"
+    },
+    "relations": {
+      "tools": [
+        "OpenAI_MCP_Server_generate_text",
+        "OpenAI_MCP_Server_summarize_text",
+        "OpenAI_MCP_Server_moderate_content"
+      ]
+    }
+  }
+} 

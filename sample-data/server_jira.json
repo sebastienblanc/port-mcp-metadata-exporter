@@ -1,0 +1,20 @@
+{
+  "blueprint": "mcp_server",
+  "entity": {
+    "identifier": "Jira_MCP_Server",
+    "title": "Jira MCP Server",
+    "properties": {
+      "endpoint": "https://mcp.jira.example.com/sse",
+      "status": "stable",
+      "command": "jira mcp serve --stdio"
+    },
+    "relations": {
+      "tools": [
+        "Jira_MCP_Server_search_issues",
+        "Jira_MCP_Server_create_issue",
+        "Jira_MCP_Server_transition_issue",
+        "Jira_MCP_Server_add_comment"
+      ]
+    }
+  }
+} 

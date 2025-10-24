@@ -1,0 +1,71 @@
+{
+  "blueprint": "mcp_tool_specification",
+  "entities": [
+    {
+      "identifier": "Jira_MCP_Server_search_issues",
+      "title": "search_issues",
+      "properties": {
+        "name": "search_issues",
+        "description": "Search Jira issues using JQL.",
+        "parameters": {
+          "jql": "Jira Query Language string",
+          "max_results": "Maximum number of issues to return"
+        },
+        "ai_category": "automation",
+        "risk_classification": "medium",
+        "data_access_level": "read_only",
+        "last_governance_review": "2025-08-13T12:00:00"
+      }
+    },
+    {
+      "identifier": "Jira_MCP_Server_create_issue",
+      "title": "create_issue",
+      "properties": {
+        "name": "create_issue",
+        "description": "Create a new Jira issue.",
+        "parameters": {
+          "project_key": "Jira project key",
+          "summary": "Issue summary",
+          "description": "Issue description",
+          "issue_type": "Type of issue (e.g., Bug, Task)"
+        },
+        "ai_category": "automation",
+        "risk_classification": "high",
+        "data_access_level": "read_write",
+        "last_governance_review": "2025-08-13T12:00:00"
+      }
+    },
+    {
+      "identifier": "Jira_MCP_Server_transition_issue",
+      "title": "transition_issue",
+      "properties": {
+        "name": "transition_issue",
+        "description": "Transition an issue to a new workflow state.",
+        "parameters": {
+          "issue_key": "The issue key (e.g., ABC-123)",
+          "transition": "The transition name or ID"
+        },
+        "ai_category": "automation",
+        "risk_classification": "high",
+        "data_access_level": "read_write",
+        "last_governance_review": "2025-08-13T12:00:00"
+      }
+    },
+    {
+      "identifier": "Jira_MCP_Server_add_comment",
+      "title": "add_comment",
+      "properties": {
+        "name": "add_comment",
+        "description": "Add a comment to a Jira issue.",
+        "parameters": {
+          "issue_key": "The issue key",
+          "comment": "The comment text"
+        },
+        "ai_category": "automation",
+        "risk_classification": "high",
+        "data_access_level": "read_write",
+        "last_governance_review": "2025-08-13T12:00:00"
+      }
+    }
+  ]
+} 
